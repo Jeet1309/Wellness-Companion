@@ -51,6 +51,7 @@ images/<output>.jpg   512 px photos for photo estimates
   - `server/knowledge/instructions-*.md`
   - `mobile/src/knowledge.ts` (generated; do not hand-edit)
 - If a change is ambiguous or would remove a valid behavior, report it instead of guessing.
+- **No collateral damage:** every preset-search change must be regression-checked against other presets that share its words, aliases, keywords, or qualifiers. A fix for one item must not silently change or break another prediction. Prefer a targeted keyword/alias over a global qualifier or threshold change. If a global change is unavoidable, include an impact matrix and ask for approval.
 
 ## Step 1 â€” find and read the pack
 
@@ -131,8 +132,14 @@ When the user says to apply:
 
 ### Preset search changes
 - Edit `mobile/src/presetSearch.ts` for aliases, qualifiers, thresholds, or keyword scoring.
-- Add a regression case in `review_agent/scripts/preset_regression.ts` when fixing a match. Run it before building.
 - Prefer keywords/aliases over lowering the global confidence threshold.
+- Before changing `QUALIFIERS`, a threshold, or a global alias/scoring rule, list every preset that shares the affected tokens (for example `tikka` affects Chicken tikka, Paneer tikka, and any other tikka dish). Check each one.
+- Add regression cases in `review_agent/scripts/preset_regression.ts` for:
+  - the fixed item — it must now match the intended preset;
+  - sibling presets that must still match correctly (e.g. Paneer tikka → Paneer tikka, Egg bhurji → Egg bhurji, Masala dosa → Masala dosa);
+  - a negative case that must not match (e.g. Butter naan must not become Butter).
+- Never make a broad qualifier removal just to fix one dish. If the narrow fix is not possible, report the trade-off instead of applying it.
+- Run the regression script before and after the change; report both results.
 
 ### Preset data changes
 - Prefer adding keywords to an existing preset over creating a new one.
@@ -153,6 +160,13 @@ Run the regression script if present:
 ```powershell
 & server\node_modules\.bin\tsx.cmd review_agent/scripts/preset_regression.ts
 ```
+
+The build is not ready if:
+- any existing regression case fails,
+- a sibling preset changed behavior without an explicit, approved reason,
+- or the report cannot explain why the change is safe.
+
+Record the regression result in the report before building.
 
 ## Step 7 â€” build the APK
 
