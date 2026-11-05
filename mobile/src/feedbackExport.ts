@@ -18,6 +18,24 @@ function explicitGood(feedback: AiFeedback[]): boolean {
   return feedback.length > 0 && feedback.every((item) => item.rating === 1);
 }
 
+export async function cleanupOldFeedbackPacks(): Promise<void> {
+  if (!FileSystem.cacheDirectory) return;
+  try {
+    const names = await FileSystem.readDirectoryAsync(FileSystem.cacheDirectory);
+    const cutoff = Date.now() - 24 * 60 * 60 * 1000;
+    for (const name of names) {
+      if (!name.startsWith('wellness-feedback-') || !name.endsWith('.zip')) continue;
+      const uri = `${FileSystem.cacheDirectory}${name}`;
+      const info = await FileSystem.getInfoAsync(uri);
+      if (info.exists && info.modificationTime && info.modificationTime * 1000 < cutoff) {
+        await FileSystem.deleteAsync(uri, { idempotent: true }).catch(() => undefined);
+      }
+    }
+  } catch {
+    // cache cleanup is best effort
+  }
+}
+
 export async function exportFeedbackPack(db: SQLiteDatabase): Promise<FeedbackPackResult> {
   const outputs = await db.getAllAsync<AiOutput>('SELECT * FROM ai_outputs ORDER BY created_at DESC LIMIT 500');
   const feedback = await listFeedbackForOutputs(db, outputs.map((output) => output.id));

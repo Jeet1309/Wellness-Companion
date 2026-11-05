@@ -657,7 +657,7 @@ export default function LogScreen() {
                 <AppText variant="small" color={colors.secondary} style={{ marginTop: 8 }}>{Math.round(entry.protein)}g protein  /  {Math.round(entry.carbs)}g carbs  /  {Math.round(entry.fat)}g fat  /  {Math.round(entry.fibre)}g fibre</AppText>
                 {aiOutputs[entry.id] ? (
                   aiOutputs[entry.id].source === 'chat'
-                    ? <FeedbackRow outputId={aiOutputs[entry.id].id} scope="record" kind="chatFood" initial={feedbackByOutput[aiOutputs[entry.id].id]?.find((item) => item.scope === 'record')} />
+                    ? <View><FeedbackRow outputId={aiOutputs[entry.id].id} scope="record" kind="chatFood" initial={feedbackByOutput[aiOutputs[entry.id].id]?.find((item) => item.scope === 'record')} /><Pressable onPress={() => setDetailsOutput(aiOutputs[entry.id])} style={styles.aiDetailsLink}><AppText variant="small" color={colors.secondary}>AI details · model and preset</AppText></Pressable></View>
                     : <Pressable onPress={() => setDetailsOutput(aiOutputs[entry.id])} style={styles.aiDetailsLink}><AppText variant="small" color={colors.secondary}>AI details · rated in photo estimate</AppText></Pressable>
                 ) : null}
               </Card>
@@ -677,7 +677,7 @@ export default function LogScreen() {
                 <AppText variant="small" color={colors.secondary} style={{ marginTop: 7 }}>{entry.notes || (entry.active_calories ? 'Estimated activity calories' : 'Calories not estimated')}</AppText>
                 {aiOutputs[entry.id] ? (
                   aiOutputs[entry.id].source === 'chat'
-                    ? <FeedbackRow outputId={aiOutputs[entry.id].id} scope="record" kind="exercise" initial={feedbackByOutput[aiOutputs[entry.id].id]?.find((item) => item.scope === 'record')} />
+                    ? <View><FeedbackRow outputId={aiOutputs[entry.id].id} scope="record" kind="exercise" initial={feedbackByOutput[aiOutputs[entry.id].id]?.find((item) => item.scope === 'record')} /><Pressable onPress={() => setDetailsOutput(aiOutputs[entry.id])} style={styles.aiDetailsLink}><AppText variant="small" color={colors.secondary}>AI details · model and preset</AppText></Pressable></View>
                     : <Pressable onPress={() => setDetailsOutput(aiOutputs[entry.id])} style={styles.aiDetailsLink}><AppText variant="small" color={colors.secondary}>AI details</AppText></Pressable>
                 ) : null}
               </Card>

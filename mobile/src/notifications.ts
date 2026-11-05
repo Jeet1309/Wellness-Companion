@@ -4,7 +4,6 @@ import type { SQLiteDatabase } from 'expo-sqlite';
 import { localDateKey, shiftDateKey } from './date';
 import { sumNutrition } from './metrics';
 import { getProfile, listEventsForDate, listFoodForDate } from './repository';
-import { feedbackExportStatus } from './feedback';
 
 const HOUR = 60 * 60 * 1000;
 const DAY = 24 * HOUR;
@@ -135,20 +134,6 @@ export async function syncReminders(db: SQLiteDatabase): Promise<void> {
       if (scheduled >= 40) break;
     }
   }
-    const feedback = await feedbackExportStatus(db);
-    if (feedback.due) {
-      const nowDate = new Date();
-      const next = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate(), 19, 0, 0, 0);
-      if (next.getTime() <= nowDate.getTime()) next.setDate(next.getDate() + (7 - next.getDay()) % 7 || 7);
-      await Notifications.scheduleNotificationAsync({
-        content: {
-          title: 'Weekly AI review due',
-          body: 'Export your feedback pack from Settings and run the review skill.',
-          data: { kind: 'feedback-review' },
-        },
-        trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: next },
-      });
-    }
   } finally {
     syncing = false;
   }

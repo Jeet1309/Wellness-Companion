@@ -21,6 +21,7 @@ import { configureNotifications, syncReminders } from '@/src/notifications';
 import { maybeAutoBackup } from '@/src/backup';
 import { loadAppSettings } from '@/src/settings';
 import { setAiSettings, setApiBaseUrl } from '@/src/api';
+import { FeedbackPrompt } from '@/src/FeedbackPrompt';
 
 SplashScreen.preventAutoHideAsync();
 configureNotifications();
@@ -72,6 +73,7 @@ export default function RootLayout() {
       <KeyboardProvider>
       <SQLiteProvider databaseName="wellness-companion.db" onInit={initializeDatabase}>
         <ReminderSync />
+        <FeedbackPrompt />
         <StatusBar style="dark" />
         <Stack screenOptions={{ contentStyle: { backgroundColor: colors.ground }, headerShown: false }}>
           <Stack.Screen name="(tabs)" />

@@ -182,6 +182,19 @@ export async function feedbackExportStatus(db: SQLiteDatabase): Promise<{ due: b
   return { due, lastExportAt, firstOutputAt: first?.created_at ?? null };
 }
 
+export async function markFeedbackPrompted(db: SQLiteDatabase): Promise<void> {
+  await setSettings(db, { 'feedback.lastPromptAt': new Date().toISOString() });
+}
+
+export async function feedbackPromptDue(db: SQLiteDatabase): Promise<boolean> {
+  const status = await feedbackExportStatus(db);
+  if (!status.due) return false;
+  const settings = await getSettings(db);
+  const lastPrompt = settings['feedback.lastPromptAt'] ?? null;
+  if (!lastPrompt) return true;
+  return Date.now() - Date.parse(lastPrompt) >= 24 * 60 * 60 * 1000;
+}
+
 export async function markFeedbackExported(db: SQLiteDatabase): Promise<void> {
   await setSettings(db, { 'feedback.lastExportAt': new Date().toISOString() });
 }
