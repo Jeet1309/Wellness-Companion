@@ -4,7 +4,7 @@ import * as Sharing from 'expo-sharing';
 import Constants from 'expo-constants';
 import { zipSync, strToU8 } from 'fflate';
 import { fromByteArray, toByteArray } from 'base64-js';
-import { markFeedbackExported, listFeedbackForOutputs, type AiFeedback, type AiOutput } from './feedback';
+import { feedbackExportStatus, markFeedbackExported, listFeedbackForOutputs, type AiFeedback, type AiOutput } from './feedback';
 import { PROMPT_VERSION } from './knowledge';
 import { listExerciseCatalog, listFoodPresets } from './repository';
 
@@ -37,7 +37,9 @@ export async function cleanupOldFeedbackPacks(): Promise<void> {
 }
 
 export async function exportFeedbackPack(db: SQLiteDatabase): Promise<FeedbackPackResult> {
-  const outputs = await db.getAllAsync<AiOutput>('SELECT * FROM ai_outputs ORDER BY created_at DESC LIMIT 500');
+  const status = await feedbackExportStatus(db);
+  const since = status.lastExportAt ?? new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
+  const outputs = await db.getAllAsync<AiOutput>('SELECT * FROM ai_outputs WHERE created_at >= ? ORDER BY created_at DESC LIMIT 500', since);
   const feedback = await listFeedbackForOutputs(db, outputs.map((output) => output.id));
   const grouped: Record<string, AiFeedback[]> = {};
   for (const item of feedback) (grouped[item.output_id] ??= []).push(item);
