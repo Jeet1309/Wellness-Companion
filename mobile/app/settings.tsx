@@ -47,7 +47,7 @@ export default function SettingsScreen() {
       loadAppSettings(db),
       listFoodPresets(db),
       listExerciseCatalog(db),
-      feedbackExportStatus(db),
+      feedbackExportStatus(db).catch(() => ({ due: false, lastExportAt: null, firstOutputAt: null })),
     ]);
     setSettings(nextSettings);
     setFoods(nextFoods);

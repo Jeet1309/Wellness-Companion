@@ -298,6 +298,67 @@ export async function initializeDatabase(db: SQLiteDatabase): Promise<void> {
     await db.execAsync('PRAGMA user_version = 9;');
   }
 
+  // Repair databases created by older feedback experiments. Some had a different
+  // ai_feedback schema while user_version was already 9, which skipped the v9 block.
+  const foodColumns = await db.getAllAsync<{ name: string }>('PRAGMA table_info(food_presets)');
+  if (!foodColumns.some((column) => column.name === 'keywords')) {
+    await db.execAsync("ALTER TABLE food_presets ADD COLUMN keywords TEXT NOT NULL DEFAULT '';");
+  }
+  const exerciseColumns = await db.getAllAsync<{ name: string }>('PRAGMA table_info(exercise_catalog)');
+  if (!exerciseColumns.some((column) => column.name === 'keywords')) {
+    await db.execAsync("ALTER TABLE exercise_catalog ADD COLUMN keywords TEXT NOT NULL DEFAULT '';");
+  }
+
+  await db.execAsync(`
+    CREATE TABLE IF NOT EXISTS ai_outputs (
+      id TEXT PRIMARY KEY NOT NULL,
+      created_at TEXT NOT NULL,
+      source TEXT NOT NULL,
+      lane TEXT NOT NULL,
+      model TEXT NOT NULL DEFAULT '',
+      prompt_version TEXT NOT NULL DEFAULT '',
+      chat_message_id TEXT,
+      record_id TEXT,
+      record_kind TEXT,
+      input_json TEXT NOT NULL DEFAULT '{}',
+      context_json TEXT NOT NULL DEFAULT '{}',
+      raw_json TEXT NOT NULL DEFAULT '{}',
+      preset_json TEXT NOT NULL DEFAULT '[]',
+      final_json TEXT NOT NULL DEFAULT '{}',
+      image_path TEXT
+    );
+    CREATE INDEX IF NOT EXISTS ai_outputs_record_idx ON ai_outputs(record_id);
+    CREATE INDEX IF NOT EXISTS ai_outputs_message_idx ON ai_outputs(chat_message_id);
+    CREATE INDEX IF NOT EXISTS ai_outputs_created_idx ON ai_outputs(created_at);
+  `);
+
+  const feedbackColumns = await db.getAllAsync<{ name: string }>('PRAGMA table_info(ai_feedback)');
+  if (feedbackColumns.length > 0 && !feedbackColumns.some((column) => column.name === 'output_id')) {
+    const legacyName = `ai_feedback_legacy_${Date.now()}`;
+    await db.execAsync(`ALTER TABLE ai_feedback RENAME TO ${legacyName};`);
+  }
+  const afterRename = await db.getAllAsync<{ name: string }>('PRAGMA table_info(ai_feedback)');
+  if (afterRename.length === 0) {
+    await db.execAsync(`
+      CREATE TABLE ai_feedback (
+        id TEXT PRIMARY KEY NOT NULL,
+        created_at TEXT NOT NULL,
+        output_id TEXT NOT NULL REFERENCES ai_outputs(id) ON DELETE CASCADE,
+        scope TEXT NOT NULL,
+        item_index INTEGER NOT NULL DEFAULT -1,
+        item_name TEXT NOT NULL DEFAULT '',
+        rating INTEGER NOT NULL,
+        reasons_json TEXT NOT NULL DEFAULT '[]',
+        comment TEXT NOT NULL DEFAULT ''
+      );
+    `);
+  }
+  await db.execAsync(`
+    DROP INDEX IF EXISTS ai_feedback_unique_idx;
+    CREATE UNIQUE INDEX ai_feedback_unique_idx ON ai_feedback(output_id, scope, item_index);
+    CREATE INDEX IF NOT EXISTS ai_feedback_created_idx ON ai_feedback(created_at);
+  `);
+
   const retentionSetting = await db.getFirstAsync<{ value: string }>("SELECT value FROM settings WHERE key = 'chat.retentionDays'");
   const retentionDays = Number(retentionSetting?.value) > 0 ? Number(retentionSetting?.value) : 30;
   const retentionCutoff = new Date(Date.now() - retentionDays * 24 * 60 * 60 * 1000).toISOString();
