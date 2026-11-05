@@ -1,0 +1,33 @@
+﻿# Secrets
+server/.env
+.env
+.env.local
+*.pem
+*.key
+*.jks
+
+# Build artifacts
+*.apk
+*.aab
+*.zip
+*.log
+mobile/.expo/
+mobile/dist/
+mobile/android/
+mobile/ios/
+**/node_modules/
+
+# Test screenshots and large evidence
+testing/images/
+testing/evidence/
+testing/*.png
+
+# Weekly AI feedback packs / images
+review_agent/inbox/*
+!review_agent/inbox/.gitkeep
+review_agent/reports/*
+!review_agent/reports/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db

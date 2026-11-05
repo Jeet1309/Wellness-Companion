@@ -1,0 +1,88 @@
+name,kcal_per_100g,protein_g_per_100g,carbs_g_per_100g,fat_g_per_100g,fibre_g_per_100g,portion_label,portion_grams,source
+Almonds,579,21.1,21.6,49.9,12.5,1 small handful,28,curated_estimate
+Apple,52,0.3,13.8,0.2,2.4,1 medium,182,curated_estimate
+Banana,89,1.1,22.8,0.3,2.6,1 medium,118,curated_estimate
+Orange / Mosambi,47,0.9,11.8,0.1,2.4,1 medium,130,curated_estimate
+Mango,60,0.8,15.0,0.4,1.6,1 cup pieces,165,curated_estimate
+Papaya,43,0.5,10.8,0.3,1.7,1 cup pieces,145,curated_estimate
+Watermelon,30,0.6,7.6,0.2,0.4,1 cup pieces,150,curated_estimate
+Mixed fruit bowl,55,0.8,13.0,0.3,2.0,1 medium bowl,200,curated_estimate
+Dates,282,2.5,75.0,0.4,8.0,2 dates,16,curated_estimate
+Peanuts,567,25.8,16.1,49.2,8.5,1 small handful,28,curated_estimate
+Cashews,553,18.2,30.2,43.9,3.3,1 small handful,28,curated_estimate
+Walnuts,654,15.2,13.7,65.2,6.7,1 small handful,28,curated_estimate
+Dry oats,379,13.2,67.7,6.5,10.1,1/2 cup dry,40,curated_estimate
+Cooked oats,71,2.5,12.0,1.5,1.7,1 bowl,234,curated_estimate
+Whey protein powder,400,80.0,8.0,6.0,0,1 scoop,30,curated_estimate
+Chocolate peanut butter,590,22.0,22.0,50.0,6,1 tbsp,16,curated_estimate
+Peanut butter,598,22.2,22.3,51.4,5,1 tbsp,16,curated_estimate
+Whole milk,61,3.1,4.8,3.2,0,1 glass,244,curated_estimate
+Toned milk,58,3.0,4.8,3.0,0,1 glass,244,curated_estimate
+Curd / Dahi,61,3.5,4.7,3.2,0,1 katori,150,curated_estimate
+Greek yogurt / high-protein curd,73,9.9,3.9,1.9,0,1 bowl,200,curated_estimate
+Buttermilk / Chaas,25,1.5,3.0,0.8,0,1 glass,250,curated_estimate
+Sweet lassi,90,3.0,13.0,2.5,0,1 glass,250,curated_estimate
+Tea with milk and sugar,40,1.5,6.0,1.2,0,1 small cup,100,curated_estimate
+Coffee with milk and sugar,45,1.5,7.0,1.2,0,1 cup,150,curated_estimate
+Boiled egg,155,12.6,1.1,10.6,0,1 large,50,curated_estimate
+Egg omelette,190,13.0,2.0,14.0,0,2-egg omelette,120,curated_estimate
+Egg bhurji,170,11.0,4.0,12.0,0,1 katori,150,curated_estimate
+Paneer,265,18.3,1.2,20.8,0,100 g portion,100,curated_estimate
+Tofu,78,9.0,2.9,4.2,0.9,1/2 cup,126,curated_estimate
+Chicken breast cooked,165,31.0,0.0,3.6,0,1 serving,120,curated_estimate
+Chicken curry,160,16.0,5.0,8.0,0.5,1 katori,150,curated_estimate
+Chicken tikka,165,25.0,3.0,6.0,0,6 pieces,150,curated_estimate
+Tandoori chicken,190,25.0,2.0,9.0,0,1 leg piece,150,curated_estimate
+Mutton curry,220,17.0,3.0,15.0,0,1 katori,150,curated_estimate
+Mutton seekh kebab,250,20.0,4.0,17.0,0,2 small kebabs,100,curated_estimate
+Fish curry,140,16.0,4.0,7.0,0,1 katori,150,curated_estimate
+Dal (cooked),116,9.0,20.1,0.4,7.9,1 katori,150,curated_estimate
+Dal tadka,135,7.0,14.0,6.0,4,1 katori,150,curated_estimate
+Moong dal (cooked),105,7.0,19.0,0.4,7,1 katori,150,curated_estimate
+Rajma,127,8.7,22.8,0.5,6.4,1 katori,150,curated_estimate
+Chole,165,8.5,22.0,5.0,6,1 katori,150,curated_estimate
+Sambar,65,3.0,9.0,1.5,2.5,1 katori,150,curated_estimate
+Khichdi,120,4.0,21.0,2.0,2.5,1 bowl,250,curated_estimate
+Cooked white rice,130,2.7,28.2,0.3,0.4,1 katori,150,curated_estimate
+Jeera rice,150,3.0,27.0,3.0,0.5,1 katori,150,curated_estimate
+Veg pulao,150,3.0,25.0,4.0,2,1 katori,180,curated_estimate
+Chicken biryani,180,9.0,22.0,6.0,1,1 plate,300,curated_estimate
+Veg biryani,160,4.0,25.0,5.0,2,1 plate,250,curated_estimate
+Chapati / Roti,297,9.0,48.0,7.0,7,1 medium roti,40,curated_estimate
+Phulka,270,9.0,52.0,2.5,7,1 medium phulka,35,curated_estimate
+Plain paratha,320,7.0,42.0,14.0,4,1 medium,80,curated_estimate
+Aloo paratha,260,6.0,38.0,9.0,4,1 medium,120,curated_estimate
+Thepla,280,8.0,40.0,9.0,5,1 medium,50,curated_estimate
+Bread (white),266,8.8,49.4,3.3,2.7,1 slice,29,curated_estimate
+Poha,130,3.0,22.0,3.5,2,1 plate,200,curated_estimate
+Upma,150,4.0,24.0,4.0,2,1 bowl,200,curated_estimate
+Idli,146,4.5,29.0,0.7,1.5,2 medium idlis,100,curated_estimate
+Dosa (plain),168,4.0,27.0,4.0,1.5,1 medium dosa,100,curated_estimate
+Masala dosa,190,4.0,28.0,6.0,2,1 medium,150,curated_estimate
+Uttapam,180,5.0,28.0,5.0,2,1 medium,120,curated_estimate
+Medu vada,290,8.0,32.0,15.0,4,1 piece,50,curated_estimate
+Pav,280,9.0,50.0,4.0,2,1 pav,50,curated_estimate
+Pav bhaji,160,4.0,22.0,6.0,4,1 plate,250,curated_estimate
+Vada pav,290,6.0,38.0,13.0,3,1 piece,150,curated_estimate
+Samosa,300,6.0,32.0,17.0,3,1 medium,100,curated_estimate
+Pakora / Bhajiya,280,6.0,28.0,16.0,4,1 small serving,100,curated_estimate
+Dhokla,160,6.0,24.0,4.0,2,2 pieces,100,curated_estimate
+Pani puri,180,4.0,28.0,6.0,2,6 pieces,120,curated_estimate
+Bhel puri,150,4.0,25.0,4.0,3,1 plate,150,curated_estimate
+Paneer dosa,190,7.0,25.0,7.0,1.5,1 medium,180,curated_estimate
+Cheese dosa,220,8.0,26.0,10.0,1,1 medium,180,curated_estimate
+Oreo milkshake,120,3.0,18.0,4.0,0.5,1 small glass,200,curated_estimate
+Milkshake (plain),100,3.5,15.0,3.0,0,1 glass,200,curated_estimate
+Ice cream,207,3.5,23.6,11.0,0.7,1 scoop,66,curated_estimate
+Dark chocolate,598,7.8,45.9,42.6,10.9,2 squares,20,curated_estimate
+Sugar,387,0.0,100.0,0.0,0,1 tsp,4,curated_estimate
+Butter,717,0.8,0.1,81.1,0,1 tsp,5,curated_estimate
+Cooking oil,884,0.0,0.0,100.0,0,1 tsp,5,curated_estimate
+Potato,87,1.9,20.1,0.1,1.8,1 medium,150,curated_estimate
+French fries,312,3.4,41.4,14.7,3.8,1 small serving,100,curated_estimate
+Cucumber,15,0.7,3.6,0.1,0.5,1/2 cup,52,curated_estimate
+Tomato,18,0.9,3.9,0.2,1.2,1 medium,120,curated_estimate
+Mixed salad,25,1.2,5.0,0.2,2,1 bowl,100,curated_estimate
+Sprouts (moong),30,3.0,6.0,0.2,1.8,1 bowl,100,curated_estimate
+Roasted chana,369,22.0,58.0,6.0,17,1 handful,30,curated_estimate
+Hummus,237,7.8,15.0,17.8,5.5,2 tbsp,30,curated_estimate

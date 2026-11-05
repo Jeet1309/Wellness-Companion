@@ -1,0 +1,40 @@
+name,met,description,source
+"Walking (slow, <3 km/h)",2.0,Easy stroll,curated_estimate
+"Walking (normal, 3-4.5 km/h)",3.0,Everyday walking,curated_estimate
+"Walking (brisk, 5-6 km/h)",4.3,Purposeful brisk walk,curated_estimate
+"Walking (very brisk, 6-6.5 km/h)",5.0,Fast walking,curated_estimate
+Walking uphill,5.5,Incline or uphill walk,curated_estimate
+Stairs (up),8.8,Climbing stairs,curated_estimate
+Stairs (down),3.5,Walking downstairs,curated_estimate
+"Running (easy, 6-7 km/h)",6.5,Easy jog,curated_estimate
+Running (7-8 km/h),8.3,Steady run,curated_estimate
+Running (8-9.5 km/h),9.0,Moderate run,curated_estimate
+Running (9.5-11 km/h),10.5,Faster run,curated_estimate
+Running (11-13 km/h),11.5,Fast run,curated_estimate
+Running intervals,10.0,Alternating hard and easy running,curated_estimate
+Cycling (leisurely),4.0,Easy cycling,curated_estimate
+Cycling (moderate),6.8,Steady cycling,curated_estimate
+Cycling (vigorous),10.0,Fast or hard cycling,curated_estimate
+Strength training (general),3.5,General weight training,curated_estimate
+Strength training (vigorous),6.0,Hard lifting with short rests,curated_estimate
+Bodyweight workout / circuit,5.0,"Push-ups, squats, lunges, circuits",curated_estimate
+Push-ups,3.8,Bodyweight strength,curated_estimate
+Squats / lunges,5.0,Repeated bodyweight lower-body work,curated_estimate
+Yoga (gentle),2.5,Gentle yoga or stretching,curated_estimate
+Yoga (power),4.0,Power yoga,curated_estimate
+Stretching / mobility,2.3,Light mobility work,curated_estimate
+Swimming (leisurely),6.0,Easy continuous swimming,curated_estimate
+Swimming (moderate),8.0,Moderate laps,curated_estimate
+Badminton (casual),4.5,Casual play,curated_estimate
+Badminton (competitive),7.0,Hard singles or competitive play,curated_estimate
+Football / soccer,7.0,Recreational game,curated_estimate
+Basketball,6.5,General play,curated_estimate
+Cricket (casual),4.8,"Batting, bowling, fielding",curated_estimate
+Table tennis,4.0,Recreational play,curated_estimate
+Dancing,5.0,General dancing,curated_estimate
+Hiking / trekking,6.0,Walking on trails,curated_estimate
+Household chores,3.0,Cleaning and routine chores,curated_estimate
+Standing / light campus activity,1.8,Mostly standing and light movement,curated_estimate
+Walking with backpack,4.0,Walking while carrying a load,curated_estimate
+Elliptical trainer,5.0,Moderate effort,curated_estimate
+Treadmill incline walk,5.5,Walking on inclined treadmill,curated_estimate
